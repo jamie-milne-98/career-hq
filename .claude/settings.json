@@ -1,7 +1,19 @@
 {
   "hooks": {
     "Stop": [
-      { "hooks": [{ "type": "command", "command": "pnpm -s typecheck && pnpm -s test" }] }
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "pnpm -s typecheck && pnpm -s test"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(apps/worker/migrations/0001_init.sql)"
     ]
   }
 }
