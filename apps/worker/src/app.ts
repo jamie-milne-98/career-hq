@@ -1,6 +1,7 @@
 import { Hono } from 'hono';
 import type { AppDeps, AppEnv } from './env';
 import { apiRoutes } from './routes/api';
+import { ingestRoutes } from './routes/ingest';
 
 export function createApp(deps: AppDeps) {
   const app = new Hono<AppEnv>();
@@ -12,5 +13,6 @@ export function createApp(deps: AppDeps) {
   });
   app.get('/health', (c) => c.json({ ok: true }));
   app.route('/api', apiRoutes(deps));
+  app.route('/ingest', ingestRoutes(deps));
   return app;
 }

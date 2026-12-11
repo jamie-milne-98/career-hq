@@ -1,0 +1,9 @@
+date_assessed,job_id,company,role,location,score,verdict,tailored_pdf,url,status,screen_verdict,screen_score,screen_ats
+2026-11-30,1001,Northwind Pricing,"Data Scientist, Pricing",London,8.2,Strong fit,,https://example.com/jobs/1001,Should Apply,Pass,78,82
+2026-11-30,1002,Fabrikam Labs,Quant Developer,Remote,4.1,Weak fit,,https://example.com/jobs/1002,Should Not Apply,,,
+2026-12-01,1003,Contoso Markets,Quant Analyst,London,7.5,Good fit,output/contoso_cv.pdf,https://example.com/jobs/1003,Applied,Pass,71,80
+2026-12-02,1004,Acme Capital,Quant Researcher,London,8.9,Strong fit,output/acme_cv.pdf,https://example.com/jobs/1004,Interviewing,Pass,85,88
+2026-12-03,1005,Tailspin Trading,Risk Analyst,Leeds,6.0,Fair fit,,https://example.com/jobs/1005,Rejected,,,
+2026-12-04,1006,Woodgrove Bank,Data Analyst,Edinburgh,5.5,Fair fit,,https://example.com/jobs/1006,,,,
+2026-12-05,1007,Litware Partners,Junior Quant,London,7.0,Good fit,,https://example.com/jobs/1007,Offer,Pass,70,75
+2026-12-06,1008,Proseware,Analyst,London,6.5,Fair fit,,https://example.com/jobs/1008,maybe,,,

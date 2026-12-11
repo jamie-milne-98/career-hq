@@ -9,11 +9,12 @@
   "scripts": {
     "test": "pnpm -r --no-bail --workspace-concurrency=1 run test",
     "typecheck": "pnpm -r run typecheck",
-    "build": "pnpm --filter @career/web build"
+    "build": "pnpm --filter @career/web build",
+    "push:jobs": "tsx scripts/push-jobs.ts"
   },
   "devDependencies": {
-    "typescript": "^5.9.3",
-    "tsx": "^4.20.0"
+    "tsx": "^4.20.0",
+    "typescript": "^5.9.3"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
