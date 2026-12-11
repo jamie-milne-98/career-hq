@@ -1,0 +1,24 @@
+{
+  "projects": [
+    { "name": "Fitness report app", "position": 0, "weeks": "", "stage": "shipped" },
+    { "name": "Volatility forecasting", "position": 1, "weeks": "3–6", "stage": "active" },
+    { "name": "Crypto factor research (flagship)", "position": 2, "weeks": "7–12", "stage": "planned" },
+    { "name": "Football model vs the betting market", "position": 3, "weeks": "13–15", "stage": "planned" },
+    { "name": "Options and the volatility surface", "position": 4, "weeks": "16–18", "stage": "planned" },
+    { "name": "Tennis in-play pricing", "position": 5, "weeks": "19–21", "stage": "planned" }
+  ],
+  "milestones": [
+    { "date": "2027-01-03", "label": "Phase 0 complete; project 1 data and baselines built", "criteria": "" },
+    { "date": "2027-01-31", "label": "Project 1 shipped; flagship signals done; CV, LinkedIn and tracker ready", "criteria": "" },
+    { "date": "2027-02-28", "label": "Flagship shipped and paper trading; first 15–20 applications sent", "criteria": "" },
+    { "date": "2027-03-28", "label": "Football project shipped (21 Mar); options project started; FRM study on track (~50 h)", "criteria": "" },
+    { "date": "2027-04-25", "label": "Options project shipped; tennis project underway (ships 2 May); FRM registered (early window closes 30 Apr)", "criteria": "" },
+    { "date": "2027-06-27", "label": "Interviewing; FRM mocks started", "criteria": "" }
+  ],
+  "weeklyTargets": [
+    { "from": "2027-02-01", "to": "2027-06-28", "metric": "applications", "target": 5 },
+    { "from": "2027-02-01", "to": "2027-06-28", "metric": "networking", "target": 2 },
+    { "from": "2027-02-01", "to": "2027-06-28", "metric": "recruiter", "target": 1 },
+    { "from": "2027-02-01", "to": "2027-06-28", "metric": "interview_practice", "target": 60 }
+  ]
+}
