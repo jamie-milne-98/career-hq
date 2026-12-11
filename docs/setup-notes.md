@@ -13,16 +13,28 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
 | Claude connector route that worked | _two headers / single `Authorization` header / bearer fallback_ |
 | Home Screen sign-in | _works as web app / re-added with Open as Web App off_ |
 
+## Built and tested (Phase W1, Tasks 1–8)
+
+- [x] Monorepo, London-day helpers, Worker skeleton (Task 1)
+- [x] D1 schema, shared schemas, repository (Task 2)
+- [x] Access check and scopes (Task 3)
+- [x] App API: Today, week, pipeline, search, writes (Task 4)
+- [x] Ingest and the Job Scan push script (Task 5)
+- [x] MCP server with the 8 Work tools (Task 6)
+- [x] Installable app: Today, pipeline, quick log, offline outbox (Task 7)
+- [x] Seed from the plan, checked locally (Task 8)
+- [x] `wrangler deploy --dry-run` bundles (247 KiB gzip)
+
 ## Deploy checklist (Phase W1, Task 9)
 
-1. `wrangler d1 create career-db`, then put its id in `apps/worker/wrangler.jsonc` and above.
-2. From the repo root: `pnpm build`. Then from `apps/worker`: `pnpm exec wrangler d1 migrations apply career-db --remote` and `pnpm exec wrangler deploy`. Then from the root: `pnpm seed:remote`.
-   Until step 4, `/api/today` answers `503 not_configured`: the app fails closed.
-3. Dashboard → Workers & Pages → career-hq → Settings → Domains & Routes → `workers.dev` → **Enable Cloudflare Access**. Allow only Jamie's email and set the longest session. Copy the AUD tag and team domain into `wrangler.jsonc`. Check that preview URLs are off.
-4. Zero Trust → Access controls → Service credentials → Service Tokens: create `career-hq-claude` and `career-hq-job-scan` (one year). Save each secret in Passwords. Add a **Service Auth** policy for both tokens, and turn on **Strict service token authentication**.
-5. `wrangler secret put ALLOWED_EMAIL` and `wrangler secret put SERVICE_TOKENS` (JSON: `{"<claude client id>":{"label":"claude","scopes":["mcp"]},"<job scan client id>":{"label":"job-scan","scopes":["ingest"]}}`), then `wrangler deploy` again.
-6. Check the edges: no cookie on `/api/today` → 302; Job Scan headers on `POST /ingest/entries` → `{"created":1,"duplicates":0}`; Job Scan on `POST /mcp` → 403; Claude on `GET /api/today` → 403.
-7. Install the app: Safari on the Mac (File → Add to Dock); Safari on the iPhone (Share → Add to Home Screen, Open as Web App on), then sign in again inside the Home Screen app.
-8. Connect Claude: Settings → Connectors → Add custom connector, URL `https://<host>/mcp`, with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. Fallbacks are in the W1 plan, Task 9 step 7.
-9. Job Scan push: store the token in Keychain (`security add-generic-password -a "$USER" -s career-hq-job-scan-id -w`, and the same with `-secret`). Then point the root `push:jobs` script at the host and run `pnpm push:jobs "<Job Scan folder>/tracker.csv"`. Check that the skipped lines list no real status label. If one appears, add it to `normaliseStatus` in `scripts/tracker.ts`.
-10. Separation check: `wrangler d1 execute career-db --remote --command "SELECT DISTINCT kind FROM entries"` lists only Work kinds.
+- [ ] 1. `wrangler d1 create career-db`, then put its id in `apps/worker/wrangler.jsonc` and above.
+- [ ] 2. From the repo root: `pnpm build`. Then from `apps/worker`: `pnpm exec wrangler d1 migrations apply career-db --remote` and `pnpm exec wrangler deploy`. Then from the root: `pnpm seed:remote`.
+      Until step 4, `/api/today` answers `503 not_configured`: the app fails closed.
+- [ ] 3. Dashboard → Workers & Pages → career-hq → Settings → Domains & Routes → `workers.dev` → **Enable Cloudflare Access**. Allow only Jamie's email and set the longest session. Copy the AUD tag and team domain into `wrangler.jsonc`. Check that preview URLs are off.
+- [ ] 4. Zero Trust → Access controls → Service credentials → Service Tokens: create `career-hq-claude` and `career-hq-job-scan` (one year). Save each secret in Passwords. Add a **Service Auth** policy for both tokens, and turn on **Strict service token authentication**.
+- [ ] 5. `wrangler secret put ALLOWED_EMAIL` and `wrangler secret put SERVICE_TOKENS` (JSON: `{"<claude client id>":{"label":"claude","scopes":["mcp"]},"<job scan client id>":{"label":"job-scan","scopes":["ingest"]}}`), then `wrangler deploy` again.
+- [ ] 6. Check the edges: no cookie on `/api/today` → 302; Job Scan headers on `POST /ingest/entries` → `{"created":1,"duplicates":0}`; Job Scan on `POST /mcp` → 403; Claude on `GET /api/today` → 403.
+- [ ] 7. Install the app: Safari on the Mac (File → Add to Dock); Safari on the iPhone (Share → Add to Home Screen, Open as Web App on), then sign in again inside the Home Screen app.
+- [ ] 8. Connect Claude: Settings → Connectors → Add custom connector, URL `https://<host>/mcp`, with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. Fallbacks are in the W1 plan, Task 9 step 7.
+- [ ] 9. Job Scan push: store the token in Keychain (`security add-generic-password -a "$USER" -s career-hq-job-scan-id -w`, and the same with `-secret`). Then point the root `push:jobs` script at the host and run `pnpm push:jobs "<Job Scan folder>/tracker.csv"`. Check that the skipped lines list no real status label. If one appears, add it to `normaliseStatus` in `scripts/tracker.ts`.
+- [ ] 10. Separation check: `wrangler d1 execute career-db --remote --command "SELECT DISTINCT kind FROM entries"` lists only Work kinds.
