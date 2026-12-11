@@ -1,0 +1,9 @@
+{
+  "name": "@career/scripts",
+  "private": true,
+  "type": "module",
+  "exports": { "./seed": "./seed.ts", "./tracker": "./tracker.ts" },
+  "scripts": { "test": "vitest run --passWithNoTests", "typecheck": "tsc --noEmit" },
+  "dependencies": { "@career/shared": "workspace:*" },
+  "devDependencies": { "vitest": "^4.1.0", "@types/node": "^24.0.0" }
+}

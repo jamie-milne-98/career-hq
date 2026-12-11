@@ -1,0 +1,7 @@
+{
+  "hooks": {
+    "Stop": [
+      { "hooks": [{ "type": "command", "command": "pnpm -s typecheck && pnpm -s test" }] }
+    ]
+  }
+}

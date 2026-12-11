@@ -1,0 +1,5 @@
+ENVIRONMENT=development
+ACCESS_TEAM_DOMAIN=dev.invalid
+ACCESS_AUD=dev
+ALLOWED_EMAIL=dev@example.com
+SERVICE_TOKENS={}

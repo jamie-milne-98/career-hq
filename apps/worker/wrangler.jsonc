@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "career-hq",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "preview_urls": false,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "career-db",
+      // Replace with the id recorded in docs/setup-notes.md (wrangler d1 create career-db).
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "assets": {
+    "directory": "../web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*", "/ingest/*", "/mcp", "/health"]
+  },
+  "vars": {
+    "ENVIRONMENT": "production",
+    // Set to the Zero Trust team domain (the one My Odyssey uses) in Task 9.
+    "ACCESS_TEAM_DOMAIN": "set-in-task-9.cloudflareaccess.com",
+    "ACCESS_AUD": "set-in-task-9"
+  }
+}
