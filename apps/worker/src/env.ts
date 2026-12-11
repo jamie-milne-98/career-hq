@@ -15,3 +15,11 @@ export type AppDeps = {
   getAccessKey: (env: Env) => JWTVerifyGetKey;
   now: () => Date;
 };
+
+export type Scope = 'app' | 'ingest' | 'mcp';
+
+export type Principal =
+  | { kind: 'human'; email: string; scopes: Scope[] }
+  | { kind: 'service'; label: string; scopes: Scope[] };
+
+export type AppEnv = { Bindings: Env; Variables: { principal: Principal } };
