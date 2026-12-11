@@ -1,7 +1,8 @@
 import { Hono } from 'hono';
 import type { AppDeps, AppEnv } from './env';
+import { apiRoutes } from './routes/api';
 
-export function createApp(_deps: AppDeps) {
+export function createApp(deps: AppDeps) {
   const app = new Hono<AppEnv>();
   app.use('*', async (c, next) => {
     await next();
@@ -10,5 +11,6 @@ export function createApp(_deps: AppDeps) {
     c.res.headers.set('X-Frame-Options', 'DENY');
   });
   app.get('/health', (c) => c.json({ ok: true }));
+  app.route('/api', apiRoutes(deps));
   return app;
 }

@@ -101,3 +101,36 @@ export type ProjectView = {
   repo?: string;
   shippedAt?: string;
 };
+
+export type CadenceRow = { metric: CadenceMetric; target: number | null; actual: number };
+
+export type EntryView = {
+  id: string;
+  ts: string;
+  day: string;
+  kind: WorkKind;
+  value?: number;
+  unit?: string;
+  text?: string;
+};
+
+export type TodayView = {
+  day: string;
+  top3: string[];
+  pipeline: { new: number; shouldApply: number; applied: number; interview: number; offer: number };
+  followUpsDue: { jobId: string; company: string; role: string; followUpOn: string }[];
+  cadence: CadenceRow[];
+  currentProject: ProjectView | null;
+  nextCheckpoint: { date: string; label: string; criteria: string; daysLeft: number } | null;
+  entries: EntryView[];
+};
+
+export type WeekView = {
+  weekStart: string;
+  cadence: CadenceRow[];
+  applied: { jobId: string; company: string; role: string; day: string }[];
+  minutes: { interview_practice: number; project: number; course: number };
+  counts: Record<WorkKind, number>;
+};
+
+export type SearchResult = { entries: EntryView[]; jobs: JobView[] };
