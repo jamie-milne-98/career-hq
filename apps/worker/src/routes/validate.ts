@@ -6,6 +6,10 @@ export async function parseJson<S extends z.ZodType>(
   c: Context,
   schema: S,
 ): Promise<{ ok: true; data: z.infer<S> } | { ok: false; res: Response }> {
+  // Only JSON: a cross-site form can send text/plain without a CORS preflight.
+  if (!/^application\/json\b/i.test(c.req.header('content-type') ?? '')) {
+    return { ok: false, res: c.json({ error: 'invalid', issues: [{ message: 'content-type must be application/json' }] }, 400) };
+  }
   let raw: unknown;
   try {
     raw = await c.req.json();

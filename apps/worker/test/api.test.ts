@@ -1,4 +1,4 @@
-import { env } from 'cloudflare:test';
+import { env, SELF } from 'cloudflare:test';
 import { it, expect } from 'vitest';
 import { createApp } from '../src/app';
 import { upsertJobs, setJobStatus } from '../src/db/jobs';
@@ -122,4 +122,14 @@ it('refuses /api without Access in production', async () => {
   const t = await keys.sign({ common_name: 'claude-id.access', sub: '' });
   const claude = await app.request('/api/today', { headers: { 'Cf-Access-Jwt-Assertion': t } }, e);
   expect(claude.status).toBe(403);
+});
+
+it('refuses a write that is not sent as JSON', async () => {
+  const res = await SELF.fetch('https://career.test/api/entries', {
+    method: 'POST',
+    headers: { 'X-Dev-Principal': 'human', 'content-type': 'text/plain' },
+    body: JSON.stringify({ kind: 'note', text: 'cross-site' }),
+  });
+  expect(res.status).toBe(400);
+  expect(await env.DB.prepare('SELECT COUNT(*) AS n FROM entries').first<{ n: number }>()).toEqual({ n: 0 });
 });
