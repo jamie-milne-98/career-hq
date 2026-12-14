@@ -4,7 +4,7 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
 
 | Item | Value |
 | --- | --- |
-| D1 database `career-db` id | _(from `wrangler d1 create career-db`; also put it in `apps/worker/wrangler.jsonc`)_ |
+| D1 database `career-db` id | `1b779ac8-3119-4045-bed9-40ca278ca159` (created 14 Dec 2026, region WEUR; also in `apps/worker/wrangler.jsonc`) |
 | Worker hostname | `https://career-hq.<subdomain>.workers.dev` |
 | Access team domain | _(`<team>.cloudflareaccess.com`; set as `ACCESS_TEAM_DOMAIN` in `wrangler.jsonc`)_ |
 | Access application AUD tag | _(set as `ACCESS_AUD` in `wrangler.jsonc`)_ |
@@ -27,7 +27,7 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
 
 ## Deploy checklist (Phase W1, Task 9)
 
-- [ ] 1. `wrangler d1 create career-db`, then put its id in `apps/worker/wrangler.jsonc` and above.
+- [x] 1. `wrangler d1 create career-db`, then put its id in `apps/worker/wrangler.jsonc` and above.
 - [ ] 2. From the repo root: `pnpm build`. Then from `apps/worker`: `pnpm exec wrangler d1 migrations apply career-db --remote` and `pnpm exec wrangler deploy`. Then from the root: `pnpm seed:remote`.
       Until step 4, `/api/today` answers `503 not_configured`: the app fails closed.
 - [ ] 3. Dashboard → Workers & Pages → career-hq → Settings → Domains & Routes → `workers.dev` → **Enable Cloudflare Access**. Allow only Jamie's email and set the longest session. Copy the AUD tag and team domain into `wrangler.jsonc`. Check that preview URLs are off.
