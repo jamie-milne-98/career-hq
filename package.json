@@ -10,7 +10,7 @@
     "test": "pnpm -r --no-bail --workspace-concurrency=1 run test",
     "typecheck": "pnpm -r run typecheck",
     "build": "pnpm --filter @career/web build",
-    "push:jobs": "tsx scripts/push-jobs.ts",
+    "push:jobs": "CAREER_HQ_URL=https://career-hq.jamiemilne1998.workers.dev CF_ACCESS_CLIENT_ID=$(security find-generic-password -s career-hq-job-scan-id -w) CF_ACCESS_CLIENT_SECRET=$(security find-generic-password -s career-hq-job-scan-secret -w) tsx scripts/push-jobs.ts",
     "seed:local": "tsx scripts/seed-plan.ts && pnpm --dir apps/worker exec wrangler d1 execute career-db --local --file ../../seed/out.sql",
     "seed:remote": "tsx scripts/seed-plan.ts && pnpm --dir apps/worker exec wrangler d1 execute career-db --remote --file ../../seed/out.sql"
   },

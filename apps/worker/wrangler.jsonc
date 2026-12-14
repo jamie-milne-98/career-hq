@@ -10,8 +10,8 @@
     {
       "binding": "DB",
       "database_name": "career-db",
-      // Replace with the id recorded in docs/setup-notes.md (wrangler d1 create career-db).
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      // Recorded in docs/setup-notes.md.
+      "database_id": "1b779ac8-3119-4045-bed9-40ca278ca159",
       "migrations_dir": "migrations"
     }
   ],
@@ -23,8 +23,8 @@
   },
   "vars": {
     "ENVIRONMENT": "production",
-    // Set to the Zero Trust team domain (the one My Odyssey uses) in Task 9.
-    "ACCESS_TEAM_DOMAIN": "set-in-task-9.cloudflareaccess.com",
-    "ACCESS_AUD": "set-in-task-9"
+    // Zero Trust team domain, without https:// (the code adds it).
+    "ACCESS_TEAM_DOMAIN": "jamiemilne.cloudflareaccess.com",
+    "ACCESS_AUD": "9cc8023f264aae19f3586a92fd6dc9010aa6dd77055aeebb9704cb2f3e7c0cbf"
   }
 }
