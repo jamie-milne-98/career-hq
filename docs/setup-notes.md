@@ -8,10 +8,10 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
 | Worker hostname | `https://career-hq.jamiemilne1998.workers.dev` (first deployed 14 Dec 2026) |
 | Access team domain | `jamiemilne.cloudflareaccess.com` |
 | Access application AUD tag | `9cc8023f264aae19f3586a92fd6dc9010aa6dd77055aeebb9704cb2f3e7c0cbf` |
-| Service token `career-hq-claude` (scope `mcp`) | Client ID: `d6341ec278878e7d2806993789ed66d7.access` · expires _YYYY-MM-DD_ |
-| Service token `career-hq-job-scan` (scope `ingest`) | Client ID: `81a86ac9709791f860c67d16eaa96aec.access` · expires _YYYY-MM-DD_ |
-| Claude connector route that worked | _two headers / single `Authorization` header / bearer fallback_ |
-| Home Screen sign-in | _works as web app / re-added with Open as Web App off_ |
+| Service token `career-hq-claude` (scope `mcp`) | Client ID: `d6341ec278878e7d2806993789ed66d7.access` · expires 2027-12-14 |
+| Service token `career-hq-job-scan` (scope `ingest`) | Client ID: `81a86ac9709791f860c67d16eaa96aec.access` · expires 2027-12-14 |
+| Claude connector route that worked | Two headers: sign-in method "No sign-in", with `cf-access-client-id` and `cf-access-client-secret` as custom headers (14 Dec 2026). OAuth fails: Claude tries to register with Access's sign-in service. |
+| Home Screen sign-in | Works as a web app; installed on the Mac Dock and iPhone Home Screen (14 Dec 2026) |
 
 ## Built and tested (Phase W1, Tasks 1–8)
 
@@ -33,9 +33,9 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
 - [x] 3. Dashboard → Workers & Pages → career-hq → Settings → Domains & Routes → `workers.dev` → **Enable Cloudflare Access**. Allow only Jamie's email and set the longest session. Copy the AUD tag and team domain into `wrangler.jsonc`. Check that preview URLs are off.
 - [x] 4. Zero Trust → Access controls → Service credentials → Service Tokens: create `career-hq-claude` and `career-hq-job-scan` (one year). Save each secret in Passwords. Add a **Service Auth** policy for both tokens, and turn on **Strict service token authentication**.
 - [x] 5. `wrangler secret put ALLOWED_EMAIL` and `wrangler secret put SERVICE_TOKENS` (JSON: `{"<claude client id>":{"label":"claude","scopes":["mcp"]},"<job scan client id>":{"label":"job-scan","scopes":["ingest"]}}`), then `wrangler deploy` again.
-- [ ] 6. Check the edges: no cookie on `/api/today` → 302; Job Scan headers on `POST /ingest/entries` → `{"created":1,"duplicates":0}`; Job Scan on `POST /mcp` → 403; Claude on `GET /api/today` → 403.
-- [ ] 7. Install the app: Safari on the Mac (File → Add to Dock); Safari on the iPhone (Share → Add to Home Screen, Open as Web App on), then sign in again inside the Home Screen app.
-- [ ] 8. Connect Claude: Settings → Connectors → Add custom connector, URL `https://<host>/mcp`, with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. Fallbacks are in the W1 plan, Task 9 step 7.
+- [x] 6. Check the edges: no cookie on `/api/today` → 302; Job Scan headers on `POST /ingest/entries` → `{"created":1,"duplicates":0}`; Job Scan on `POST /mcp` → 403; Claude on `GET /api/today` → 403.
+- [x] 7. Install the app: Safari on the Mac (File → Add to Dock); Safari on the iPhone (Share → Add to Home Screen, Open as Web App on), then sign in again inside the Home Screen app.
+- [x] 8. Connect Claude: Settings → Connectors → Add custom connector, URL `https://<host>/mcp`, with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. Fallbacks are in the W1 plan, Task 9 step 7.
 - [x] 9. Job Scan push: store the token in Keychain (`security add-generic-password -a "$USER" -s career-hq-job-scan-id -w`, and the same with `-secret`). Then point the root `push:jobs` script at the host and run `pnpm push:jobs "<Job Scan folder>/tracker.csv"`. Check that the skipped lines list no real status label. If one appears, add it to `normaliseStatus` in `scripts/tracker.ts`.
 - [x] 10. Separation check: `wrangler d1 execute career-db --remote --command "SELECT DISTINCT kind FROM entries"` lists only Work kinds.
 
