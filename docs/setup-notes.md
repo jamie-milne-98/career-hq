@@ -32,9 +32,14 @@ Record identifiers and dates here. **Never put a secret in this file**: no Clien
       Until step 4, `/api/today` answers `503 not_configured`: the app fails closed.
 - [x] 3. Dashboard → Workers & Pages → career-hq → Settings → Domains & Routes → `workers.dev` → **Enable Cloudflare Access**. Allow only Jamie's email and set the longest session. Copy the AUD tag and team domain into `wrangler.jsonc`. Check that preview URLs are off.
 - [x] 4. Zero Trust → Access controls → Service credentials → Service Tokens: create `career-hq-claude` and `career-hq-job-scan` (one year). Save each secret in Passwords. Add a **Service Auth** policy for both tokens, and turn on **Strict service token authentication**.
-- [ ] 5. `wrangler secret put ALLOWED_EMAIL` and `wrangler secret put SERVICE_TOKENS` (JSON: `{"<claude client id>":{"label":"claude","scopes":["mcp"]},"<job scan client id>":{"label":"job-scan","scopes":["ingest"]}}`), then `wrangler deploy` again.
+- [x] 5. `wrangler secret put ALLOWED_EMAIL` and `wrangler secret put SERVICE_TOKENS` (JSON: `{"<claude client id>":{"label":"claude","scopes":["mcp"]},"<job scan client id>":{"label":"job-scan","scopes":["ingest"]}}`), then `wrangler deploy` again.
 - [ ] 6. Check the edges: no cookie on `/api/today` → 302; Job Scan headers on `POST /ingest/entries` → `{"created":1,"duplicates":0}`; Job Scan on `POST /mcp` → 403; Claude on `GET /api/today` → 403.
 - [ ] 7. Install the app: Safari on the Mac (File → Add to Dock); Safari on the iPhone (Share → Add to Home Screen, Open as Web App on), then sign in again inside the Home Screen app.
 - [ ] 8. Connect Claude: Settings → Connectors → Add custom connector, URL `https://<host>/mcp`, with the `CF-Access-Client-Id` and `CF-Access-Client-Secret` headers. Fallbacks are in the W1 plan, Task 9 step 7.
-- [ ] 9. Job Scan push: store the token in Keychain (`security add-generic-password -a "$USER" -s career-hq-job-scan-id -w`, and the same with `-secret`). Then point the root `push:jobs` script at the host and run `pnpm push:jobs "<Job Scan folder>/tracker.csv"`. Check that the skipped lines list no real status label. If one appears, add it to `normaliseStatus` in `scripts/tracker.ts`.
-- [ ] 10. Separation check: `wrangler d1 execute career-db --remote --command "SELECT DISTINCT kind FROM entries"` lists only Work kinds.
+- [x] 9. Job Scan push: store the token in Keychain (`security add-generic-password -a "$USER" -s career-hq-job-scan-id -w`, and the same with `-secret`). Then point the root `push:jobs` script at the host and run `pnpm push:jobs "<Job Scan folder>/tracker.csv"`. Check that the skipped lines list no real status label. If one appears, add it to `normaliseStatus` in `scripts/tracker.ts`.
+- [x] 10. Separation check: `wrangler d1 execute career-db --remote --command "SELECT DISTINCT kind FROM entries"` lists only Work kinds.
+
+## First Job Scan push (14 Dec 2026)
+
+- 228 tracker rows: 227 sent, 1 skipped (line 161, a failed scrape with no company or title).
+- `career-db` after the push: 227 jobs (39 applied, 1 interview, 11 rejected, 176 should not apply), 0 job events, entry kinds `note` only.
