@@ -23,8 +23,8 @@
   },
   "vars": {
     "ENVIRONMENT": "production",
-    // Set to the Zero Trust team domain (the one My Odyssey uses) in Task 9.
-    "ACCESS_TEAM_DOMAIN": "set-in-task-9.cloudflareaccess.com",
-    "ACCESS_AUD": "set-in-task-9"
+    // Zero Trust team domain, without https:// (the code adds it).
+    "ACCESS_TEAM_DOMAIN": "jamiemilne.cloudflareaccess.com",
+    "ACCESS_AUD": "9cc8023f264aae19f3586a92fd6dc9010aa6dd77055aeebb9704cb2f3e7c0cbf"
   }
 }
